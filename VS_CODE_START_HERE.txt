@@ -1,0 +1,43 @@
+ZEYNEX AI | Development handover
+================================
+Current source: phase 2 client portal and admin projects.
+This ZIP contains frontend, backend, media, schema, and migrations.
+It does not include production customer records, credentials or node_modules.
+
+1. Extract the ZIP on Windows. Open the ZEYNEX_AI folder in VS Code.
+2. Open Terminal > New Terminal (PowerShell).
+3. Install Node.js 22.13+ (if not already installed). Run:
+   npm ci
+4. Start the UI development server:
+   npm run dev
+   Open the localhost URL displayed by the terminal.
+5. Local database and production-style preview: stop the server (Ctrl+C), run:
+   npm run build
+   npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_opposite_vector.sql
+   npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_legal_legion.sql
+   npm start
+   Run migrations once on a fresh local database. This is not the live DB.
+   The live owner authentication relies on ChatGPT Sites. Local sign-in does not
+   grant production owner permissions. Do not weaken the production allowlist.
+
+6. PRIVATE GITHUB WORKFLOW
+   Open the VS Code Source Control tab. Initialize Repository.
+   Stage files and commit. Select Publish to GitHub and choose Private repository.
+   Use the ZEYNEX-AI name or another available private name.
+   Sign into your own GitHub account when prompted.
+   Never upload .env files, tokens, customer data, or production exports.
+   The .gitignore already excludes generated builds, local databases and secrets.
+   This GitHub repository will be your local development remote, not automatically
+   connected to the current Sites-hosted deployment. Publishing live updates needs
+   a separate deployment step or a separately approved CI/CD setup.
+
+Production links:
+Website: https://zeynex-ai-flow-studio.sablekingfisher128.chatgpt.site/
+Staff: /admin/ and /admin/projects/
+Client: /portal/
+A client creates a profile first; staff assigns their projects. No other client can
+read projects assigned to somebody else's verified account.
+
+Current external integrations: Nexus local guide remains enabled. Hosted generative
+AI needs an authorized OpenAI API integration, and automatic delivery from Gmail
+requires a secure email integration. The manual email draft button is not automatic.

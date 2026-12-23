@@ -1,0 +1,390 @@
+.bar .nexusAsk {
+  white-space: nowrap;
+  gap: 8px;
+  padding-inline: 17px;
+  background: #091c39c7;
+  border-color: #50a5ff94;
+  font-weight: 550;
+}
+.bar .nexusAsk:hover {
+  background: #14396b;
+}
+@media (min-width: 901px) {
+  .bar nav {
+    gap: clamp(12px, 1.52vw, 32px);
+  }
+  .bar nav a {
+    font-size: clamp(0.82rem, 1.02vw, 1rem);
+  }
+}
+@media (min-width: 901px) and (max-width: 1140px) {
+  .bar.wrap {
+    width: 96%;
+    gap: 9px;
+  }
+  .bar nav {
+    gap: 10px;
+  }
+  .bar nav a {
+    font-size: 0.78rem;
+  }
+  .bar .logo {
+    width: 135px;
+  }
+  .bar .nexusAsk {
+    font-size: 0.85rem;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .header.opened nav {
+    padding-block: 22px 60px;
+    overflow-y: auto;
+    gap: 5px;
+  }
+  .header.opened nav a {
+    font-size: 1.5rem;
+    min-height: 46px;
+  }
+}
+@media (max-width: 540px) {
+  .bar .nexusAsk {
+    font-size: 0.83rem;
+    min-height: 40px;
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .bar .nexusAsk img {
+    width: 19px;
+  }
+  .bar .logo {
+    width: min(37vw, 160px);
+  }
+  .bar.wrap {
+    gap: 6px;
+  }
+}
+@media (max-width: 355px) {
+  .bar .nexusAsk img {
+    display: none;
+  }
+}
+html:has(.nexusPanel[open]) {
+  overflow: hidden;
+}
+dialog.nexusPanel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: auto min(3vw, 42px) auto auto;
+  width: min(420px, 94vw);
+  height: min(725px, 93dvh);
+  max-height: 96dvh;
+  color: #f4f6fa;
+  background: linear-gradient(150deg, #0b1932, #050c1b 62%);
+  box-shadow: 0 22px 110px #0008;
+}
+dialog.nexusPanel[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.nexusPanel::backdrop {
+  background: #02081875;
+  backdrop-filter: blur(4px);
+}
+.nxHead,
+.nxLinks,
+.nxChoices,
+.nxSteps {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.nxHead {
+  padding: 16px 20px;
+  border-bottom: 1px solid #c9dcff21;
+}
+.nxHead strong {
+  font: 550 1.17rem var(--font);
+}
+.nxHead div {
+  margin-right: auto;
+}
+.nexusPanel small {
+  display: block;
+  color: #a7bddb;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.nxHead button {
+  color: #c1d8fa;
+  font-size: 0.85rem;
+}
+.nxHead button:last-child {
+  font-size: 1.55rem;
+  width: 36px;
+}
+.nxLog {
+  padding: 12px 23px 24px;
+  overscroll-behavior: contain;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.nxHello h2 {
+  font: 530 clamp(1.6rem, 5vw, 2rem)/1.16 var(--font);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.nxHello p,
+.nxTurn p {
+  color: #d3def2;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  margin: 12px 0;
+}
+.nxOrbit {
+  height: 140px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse closest-side, #125cba69, transparent);
+}
+.nxOrbit img {
+  width: 92px;
+}
+.nxOrbit:before,
+.nxOrbit:after {
+  content: "";
+  position: absolute;
+  width: 182px;
+  height: 80px;
+  border-radius: 100%;
+  border: 1px solid #45a4ff89;
+  transform: rotate(-18deg);
+  box-shadow: 0 0 20px #2576fd24;
+}
+.nxOrbit:after {
+  transform: rotate(18deg);
+  border-color: #22c1e867;
+  width: 210px;
+}
+.nxLinks,
+.nxChoices,
+.nxSteps {
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.nxChoices button,
+.nxSteps button {
+  border: 1px solid #7ba8ec52;
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 0.86rem;
+  color: #dbecff;
+}
+.nxChoices button:hover,
+.nxSteps button:hover,
+.nxSteps button[aria-pressed="true"] {
+  background: #174993;
+  border-color: #66afff;
+}
+.nxTurn {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-block: 8px;
+}
+.nxTurn > div:first-child {
+  background: #164cad;
+  padding: 10px 15px;
+  border-radius: 17px 17px 3px 17px;
+  width: fit-content;
+  margin-left: auto;
+  max-width: 92%;
+  font-size: 0.94rem;
+}
+.nxLinks {
+  margin-top: 7px;
+}
+.nxLinks a {
+  color: #74dfff;
+  font-weight: 540;
+  font-size: 0.9rem;
+  padding-block: 7px;
+}
+.nxLinks a:hover,
+.nxDetail:hover {
+  text-decoration: underline;
+}
+.nxBottom {
+  padding: 13px 18px 17px;
+  border-top: 1px solid #c9dcff21;
+}
+.nxBottom form {
+  display: flex;
+  background: #0d1c32;
+  border: 1px solid #435b81;
+  border-radius: 13px;
+  gap: 4px;
+  padding: 5px;
+}
+.nxBottom form:focus-within {
+  border-color: #4ac5ff;
+}
+.nxBottom input {
+  border: none;
+  padding: 10px 8px;
+  background: none;
+  box-shadow: none;
+}
+.nxBottom button {
+  flex: 0 0 44px;
+  background: #2563eb;
+  border-radius: 10px;
+  font-size: 1.45rem;
+}
+.nxBottom small {
+  margin-top: 9px;
+}
+.nxDetail {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  color: #124bba;
+  font-weight: 600;
+}
+.contact
+  form
+  label:has(
+    input[name="phone"],
+    input[name="company"],
+    input[name="budget"],
+    select[name="preference"]
+  ) {
+  grid-column: span 1;
+}
+.nxConsent {
+  display: flex;
+  flex-direction: row;
+  font-size: 0.88rem;
+  align-items: flex-start;
+}
+.nxConsent input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #2563eb;
+}
+.nxConsent a {
+  text-decoration: underline;
+}
+.nxFeature {
+  background: radial-gradient(ellipse at 75% 46%, #0c2754, #030a18 58%);
+}
+.nxFeature .block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.nxFeature p,
+.nxFeature ul {
+  font-size: clamp(1rem, 1.26vw, 1.2rem);
+  color: #c8d7ed;
+  line-height: 1.68;
+  margin: 22px 0;
+}
+.nxFeature .under {
+  color: #6adfff;
+}
+.nxFeature h2 {
+  margin-top: 27px;
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+}
+.nxFeature figure {
+  margin: 0;
+  min-width: 0;
+}
+.nxFeature video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #020715;
+}
+.nxFeature figcaption,
+.nxCore span {
+  font: 400 0.82rem var(--mono);
+  color: #77ddff;
+  margin-top: 14px;
+}
+.nxCore {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  perspective: 950px;
+  isolation: isolate;
+  background: radial-gradient(closest-side, #082252 5%, #0a5fbe40, transparent);
+}
+.nxCore i {
+  border: 1px solid #45d4ff80;
+  inset: 13%;
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 1.2s var(--ease);
+  box-shadow: inset 0 0 16px #2773ff26;
+  z-index: -1;
+}
+.nxCore img {
+  width: 40%;
+  filter: drop-shadow(0 0 16px #050d1e);
+}
+.nxCore span {
+  position: absolute;
+  bottom: 1%;
+}
+.nxStudy .model {
+  height: 205px;
+  margin: auto;
+  filter: brightness(1.9);
+}
+@media (max-width: 800px) {
+  .nxFeature .block {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .nxFeature .block > * {
+    min-width: 0;
+  }
+  .nxCore {
+    max-width: 430px;
+    margin: auto;
+  }
+}
+@media (max-width: 490px) {
+  dialog.nexusPanel {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+  }
+  .nxHead {
+    padding: 12px;
+  }
+  .nxLog {
+    padding-inline: 18px;
+  }
+  .nxOrbit {
+    height: 118px;
+  }
+  .contact form label {
+    grid-column: 1/-1 !important;
+  }
+}
+.paused .nxCore i {
+  transition: none;
+}

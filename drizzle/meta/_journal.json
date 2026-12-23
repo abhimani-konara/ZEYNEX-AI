@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797946067463,
+      "tag": "0000_opposite_vector",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797946949656,
+      "tag": "0001_legal_legion",
+      "breakpoints": true
+    }
+  ]
+}

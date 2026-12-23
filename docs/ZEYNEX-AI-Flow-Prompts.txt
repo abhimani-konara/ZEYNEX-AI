@@ -1,0 +1,56 @@
+ZEYNEX AI    /    TRANSITION DIRECTION                                     05
+Where Intelligence Meets Innovation.
+
+Use the four films between pages. Keep the home scene under visitor control.
+The review edit plays each shot at its original speed. The website speeds up the
+clips and gives visitors a Skip button. For a full first pass choose Services,
+Approach, Industries and Team in order, with motion enabled.
+
+Production notes
+Google Flow • Omni 1.2 Flash • 16:9 • 720p • 4 seconds • one output per shot
+Shots 01, 02 and 04 used 12 credits each, 36 in total. All four final MP4s are
+included in the site. Playing them uses no generation credits.
+The architectural imagery is a design concept. The buildings are illustrative.
+Keep the palette restrained. Use #101827 navy, #2563EB blue, #22C1E8 cyan,
+#F4F6FA ice white and #8B98AA silver.
+
+01   ORBIT TO COLOMBO    /    SERVICES                         00–04 s
+Text to video • public/transitions/orbit.mp4
+
+Single continuous photoreal cinematic drone dive in four seconds, no cuts. Start in orbit at night directly above the teardrop island of Sri Lanka, softly glowing coastal city lights connected by thin cyan and electric blue currents, a thin curved blue atmosphere, black starry sky. Immediately zoom rapidly into Colombo through wisps of clouds, sweeping just over the city skyline and Lotus Tower at blue hour. Glide low along a quiet wet reflective stone avenue, decelerating into a perfectly centred symmetrical front view of a modern premium glass office entrance with both doors open. Through the doors, a pale stone desk, plants and a deep dark navy blue wall visible. Hold dead still for final half second. Smooth FPV speed ramp, restrained blue corporate lighting, believable architectural textures. No signs, words, people, logos or UI. Silent.
+
+Continuity • Use the final still as the first frame of shot 02. The source ZIP
+includes this frame in docs/frames/entrance.png.
+
+02   RECEPTION    /    APPROACH AND ABOUT                      04–08 s
+Frame to video • public/transitions/reception.mp4
+
+Real gimbal walkthrough, one smooth continuous symmetrical tracking shot with physical parallax. Begin square-on at the glass entrance in the start frame. Move immediately forward through the open doors on the precise centre line toward the reception desk. Glide steadily to the feature wall with no lateral sway. Deep midnight navy matte feature wall #101827. An ice-white travertine reception counter with warm underlighting, brushed silver trim and tall green plants on both sides. End still, close to the reception desk, square on, perfectly centred on the large empty dark navy wall directly above it. KEEP THE WALL ENTIRELY BLANK for a logo to be composited later. Match the architecture and shadows realistically. Luxury corporate film, no people, lettering, logos or excessive neon, no cuts, silent.
+
+Finish • Track the exact public/symbol.svg onto the wall. Keep the ribbon intact
+as the camera advances. The supplied renderer uses the original video in
+film-source/walkthrough-original.mp4 and has its timing set for that shot.
+
+03   WATER TO WIREFRAME    /    INDUSTRIES AND CONTACT         08–11 s
+Programmed animation • public/transitions/grid.mp4
+
+Lock the lens square to the wall at the last frame of the reception shot. Keep the ZEYNEX AI ribbon centred. A transparent wave crosses the dark glass. Fine cyan caustics spread from the centre. Let the room recede into midnight navy as electric blue meridians join a slowly rotating wireframe globe. Ease the globe down into a clean perspective grid at the horizon. Preserve a quiet centre. No extra lettering, particles, captions or sound.
+
+Finish • The renderer uses the reception frame, the supplied mark and a
+mathematically projected grid. Run node transitions.cjs in film-source after
+installing its packages and FFmpeg. No video generation is needed for this shot.
+
+04   GLASS PAVILION    /    TEAM AND HOME                      11–15 s
+Text to video • public/transitions/pavilion.mp4
+
+Single unbroken hyperrealistic architectural drone movie. Center a pristine minimalist glass and midnight navy technology pavilion on a mirror-still shallow reflecting pool, subtle underwater electric blue and cyan light. A real orbit: the camera moves rapidly but smoothly around the pavilion in a wide 180 degree arc, corner then broad side then opposite corner, clear parallax as the distant tropical Colombo skyline and Lotus Tower glide behind, jewel-like reflections in glass and water. Simultaneous fast time lapse: from bright tropical afternoon at start through amber sunset and blue hour, ending at deep starry night with warmly lit windows. Precise rectilinear geometry, luxury commercial cinematography, level horizon, no cuts or zooms. No people, letters, logos or signage. Silent.
+
+Edit note • The generated shot travels a shorter arc than the requested 180°.
+It keeps the continuous change of light and the reflections on the pool.
+For a geometrically exact half-turn, use a 3D camera on a semicircular track
+at constant height and fix its target on the pavilion centre.
+
+Delivery
+Export silent H.264 MP4, 1280 × 720, yuv420p, fast start. Keep the subject in
+the centre for narrow screens. Review the first and last frames of adjoining
+shots before replacing any files. Rebuild the static site after changes.

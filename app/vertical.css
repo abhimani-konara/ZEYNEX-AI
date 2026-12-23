@@ -1,0 +1,28 @@
+.verticalJourney{position:relative;isolation:isolate}
+.verticalJourney .journeyChapter{scroll-margin-top:0}
+.verticalJourney .page-home{scroll-margin-top:0}
+.verticalJourney .chapterContent{padding-top:0}
+.verticalJourney .page:not(.page-home) .chapterContent{padding-top:0}
+.verticalJourney .journeyChapter:not(.page-home){border-top:1px solid #85b5ed26}
+.verticalJourney .worldDock a span{transform:rotate(90deg)}
+.verticalJourney .worldDock a:hover span{transform:rotate(90deg) translateX(-3px)}
+.verticalJourney .worldDock a:last-child:hover span{transform:rotate(90deg) translateX(3px)}
+.journeyProgress{position:fixed;z-index:31;top:0;left:0;width:100%;height:2px;transform-origin:left;transform:scaleX(0);pointer-events:none;background:linear-gradient(90deg,#2563eb,#22c1e8);box-shadow:0 0 9px #22c1e880}
+.verticalJourney [data-offscreen=true] :not(dialog *){animation-play-state:paused}
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .verticalJourney:not(.still) .journeyChapter:not(.page-home) .pageTitle{
+      animation:verticalEntrance linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+  }
+}
+@keyframes verticalEntrance{from{transform:translateY(24px);opacity:.65}to{transform:translateY(0);opacity:1}}
+
+html:has(.page-home):not(:has(.verticalJourney)){overflow:hidden}
+body:has(.page-home):not(:has(.verticalJourney)){overflow:hidden}
+.verticalJourney > main{padding-top:var(--header)}
+@media(max-height:540px) and (max-width:599px),(max-height:379px){
+  html:has(.page-home):not(:has(.verticalJourney)),body:has(.page-home):not(:has(.verticalJourney)){overflow-y:auto}
+}

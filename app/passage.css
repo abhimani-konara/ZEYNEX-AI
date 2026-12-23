@@ -1,0 +1,323 @@
+/* Compact leadership profiles */
+.page-team .team .block {
+  max-width: 1130px;
+}
+.page-team .teamGrid {
+  gap: clamp(32px, 5vw, 74px);
+}
+.page-team .teamGrid article {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 22px 24px;
+  padding-block: 32px;
+  border-top: 1px solid #b8cbe9;
+}
+.founderPortrait {
+  height:96px;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #0b2454;
+  color: white;
+  box-shadow:
+    0 0 0 4px #f4f6fa,
+    0 0 0 5px #a2c3ed;
+}
+.founderPortrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 23%;
+  transition: transform 0.5s;
+}
+.teamGrid article + article .founderPortrait img {
+  transform: scale(1.075);
+  object-position: center;
+}
+.teamGrid .founderIdentity h3 {
+  font: 600 clamp(1.3rem, 1.9vw, 1.75rem)/1.23 var(--font);
+  letter-spacing: -0.042em;
+}
+.founderIdentity .title {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+}
+.page-team .teamGrid p {
+  grid-column: 1/-1;
+  margin: 0;
+  max-width: 42ch;
+  color: #405574;
+}
+@media (max-width: 980px) {
+  .page-team .teamGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .page-team .teamGrid article {
+    grid-template-columns: 76px 1fr;
+    gap: 16px 20px;
+    padding-block: 24px;
+  }
+  .founderPortrait {
+    height:76px;
+    width: 76px;
+  }
+  .page-team .team .block {
+    max-width: 620px;
+  }
+  .page-team .teamGrid p {
+    max-width: 58ch;
+  }
+}
+/* Deliberate navigation with no scroll or gesture interception */
+.pitch .actions a[rel="next"] {
+  gap: 10px;
+}
+.pitch .actions a[rel="next"] span {
+  font-size: 1.25em;
+  transition: transform 0.25s;
+}
+.pitch .actions a[rel="next"]:hover span {
+  transform: translateX(4px);
+}
+@media (max-width: 400px) {
+  .pitch .actions a[rel="next"] {
+    padding-inline: 11px;
+    gap: 5px;
+    font-size: 0.81rem;
+  }
+}
+.page:not(.page-home) :is(main,.chapterContent) > section:not(.contact) {
+  min-height: calc(100svh - var(--header) - 104px);
+}
+.worldDock {
+  color: #f4f6fa;
+  background: #040d1e;
+  border-block: 1px solid #88bfff2f;
+}
+.worldDock .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 102px;
+  gap: 14px;
+}
+.worldDock a {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font: 500 1.12rem/1.25 var(--font);
+  min-height: 70px;
+  flex: 1;
+}
+.worldDock a:last-child {
+  justify-content: end;
+  text-align: right;
+}
+.worldDock small {
+  display: block;
+  font: 400 0.72rem var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #96b7df;
+  margin-bottom: 6px;
+}
+.worldDock a span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #79adf06b;
+  font: 400 1.5rem var(--body);
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+.worldDock a:last-child span {
+  background: #215be0;
+}
+.worldDock a:hover span {
+  background: #2469ea;
+  transform: translateX(-4px);
+}
+.worldDock a:last-child:hover span {
+  transform: translateX(4px);
+}
+.worldTrack {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.worldTrack i {
+  height: 4px;
+  width: 12px;
+  background: #2c4669;
+  border-radius: 6px;
+}
+.worldTrack i.here {
+  width: 34px;
+  background: #44d3ff;
+  box-shadow: 0 0 13px #16bfff83;
+}
+@media (max-width: 740px) {
+  .worldTrack {
+    display: none;
+  }
+  .worldDock a {
+    font-size: clamp(0.84rem, 3.6vw, 1rem);
+    gap: 8px;
+  }
+  .worldDock a span {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+  .worldDock .wrap {
+    gap: 5px;
+  }
+  .worldDock small {
+    font-size: 0.63rem;
+  }
+}
+.worldPass {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999;
+  background: radial-gradient(
+    ellipse at center,
+    #07245268,
+    #031535f5 68%,
+    #01091d
+  );
+  animation: pass 0.59s ease both;
+  display: grid;
+  place-items: center;
+}
+.worldPass i {
+  position: absolute;
+  width: 82vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #63eeffbf;
+  box-shadow:
+    0 0 0 1.1vmax #125de635,
+    0 0 0 1.2vmax #208df276,
+    0 0 8vmax #1760f8aa,
+    inset 0 0 7vmax #1697ff88;
+  animation: tunnel 0.55s cubic-bezier(0.38, 0.12, 0.6, 0.95) both;
+}
+.worldPass i:nth-child(2) {
+  animation-delay: 55ms;
+}
+.worldPass i:nth-child(3) {
+  animation-delay: 105ms;
+}
+.worldPass.reverse i {
+  animation-direction: reverse;
+}
+@keyframes pass {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.98;
+  }
+  55% {
+    opacity: 0.79;
+  }
+}
+@keyframes tunnel {
+  from {
+    transform: scale(0.075);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.88);
+    opacity: 0.16;
+  }
+}
+.nxAccessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nxChoices[hidden] {
+  display: none;
+}
+.nxDots {
+  display: inline-flex;
+  gap: 5px;
+  height: 20px;
+  align-items: center;
+}
+.nxDots i {
+  width: 6px;
+  height: 6px;
+  background: #70dcff;
+  border-radius: 50%;
+  animation: nxPulse 0.72s infinite alternate;
+}
+.nxDots i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.nxDots i:last-child {
+  animation-delay: 0.24s;
+}
+.nxTyping:after {
+  display: inline-block;
+  content: "";
+  height: 1em;
+  border-right: 2px solid #77ddff;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+.nxTyping:has(.nxDots):after {
+  display: none;
+}
+.nxSkip {
+  color: #7fddff;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@keyframes nxPulse {
+  from {
+    transform: translateY(2px);
+    opacity: 0.42;
+  }
+  to {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.paused .worldPass {
+  display: none;
+}
+.paused .nxDots i {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .worldPass {
+    display: none;
+  }
+  .nxDots i {
+    animation: none;
+  }
+  .worldDock a span,
+  .founderPortrait img {
+    transition: none;
+  }
+}

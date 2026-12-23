@@ -1,0 +1,482 @@
+/* Each route owns its viewport. Only the home scene has a fixed frame. */
+html {
+  scroll-behavior: auto;
+}
+#content:focus {
+  outline: none;
+}
+.page:not(.page-home) :is(main,.chapterContent) {
+  padding-top: var(--header);
+}
+.page:not(.page-home) :is(main,.chapterContent) > section:not(.contact) {
+  min-height: calc(100svh - var(--header));
+  display: grid;
+  align-content: center;
+}
+.page:not(.page-home) .block {
+  padding-block: clamp(58px, 7vh, 110px);
+}
+.page .approach .block {
+  min-height: 0;
+}
+.page .cosmos {
+  padding-block: clamp(38px, 5vh, 95px);
+}
+.page .team .block {
+  border: 0;
+}
+.page .pageTitle {
+  margin: 0;
+  font-size: clamp(2.7rem, 4.55vw, 4.8rem);
+  font-weight: 600;
+  color: inherit;
+  line-height: 1.08;
+  letter-spacing: -0.059em;
+  text-wrap: balance;
+}
+.page .catalog .pageTitle {
+  font-size: clamp(2.75rem, 4.18vw, 4.25rem);
+}
+.message p {
+  text-wrap: pretty;
+}
+.page-home .voyage,
+.page-home .stage {
+  min-height: 0;
+  height: 100svh;
+  height: 100dvh;
+  position: relative;
+}
+.sceneName {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  color: #e0eafa;
+  font: 400 0.81rem var(--mono);
+  letter-spacing: 0.15em;
+}
+.sceneName i {
+  background: linear-gradient(90deg, #255aff, #5ceafa);
+  width: 38px;
+  height: 2px;
+}
+.page-contact .break {
+  height: min(9vw, 123px);
+  overflow: hidden;
+}
+.page-contact .contactCols {
+  padding-top: 32px !important;
+}
+.page a.talk[aria-current] {
+  background: var(--blue);
+}
+.page .approach {
+  background:
+    radial-gradient(ellipse closest-side at 72% 46%, #0a2253, #010713 98%),
+    #010713;
+}
+.page .approach .block {
+  gap: 6%;
+  border: 0;
+}
+.blueprint {
+  width: 52%;
+  max-width: 820px;
+  position: relative;
+  isolation: isolate;
+}
+.ribbonStage {
+  position: relative;
+  aspect-ratio: 640/360;
+  width: 100%;
+  margin-block: 16px 30px;
+}
+.signal {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.signal .current {
+  stroke-dasharray: 13 25 65 158;
+  animation: signal 6s linear infinite;
+}
+.signal .current:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+@keyframes signal {
+  to {
+    stroke-dashoffset: -522;
+  }
+}
+.flowCore {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 49.17%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 30% 7%, #77daff5c, transparent 53%),
+    linear-gradient(160deg, #195ba57a, #061334cf 68%, #1544a0a1);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 70px #0968ff4d,
+    inset 0 0 22px #27a7ff66,
+    inset 0 2px 2px #a6f5ff9e;
+  border: 1px solid #5fb5ff8f;
+}
+.flowCore img {
+  width: 71%;
+  filter: drop-shadow(0 6px 10px #001f61);
+}
+.flowCore:before {
+  position: absolute;
+  content: "";
+  inset: -8%;
+  border-radius: 50%;
+  border: 1.5px solid #2da8ed29;
+  border-top-color: #85faff;
+  border-left-color: #318cfe;
+  animation: revolve 8s linear infinite;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ribbonStage button {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(45px, 4.3vw, 70px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px #0005;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #153467, #03102b);
+  border: 1px solid #4985b9;
+  color: #ccf4ff;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.45s;
+}
+.ribbonStage button:hover {
+  transform: scale(1.08);
+}
+.ribbonStage button[aria-pressed="true"] {
+  background: linear-gradient(140deg, #2563eb, #138ad3);
+  border-color: #8cffff;
+  box-shadow:
+    0 0 0 6px #0c548355,
+    0 0 32px #22c1e8ad;
+  color: #fff;
+}
+.projectExample {
+  margin: auto;
+  text-align: center;
+  max-width: 29em;
+  min-height: 168px;
+  padding: 10px 0 0;
+}
+.projectExample > div {
+  animation: appear 0.38s var(--ease);
+}
+.projectExample small {
+  display: block;
+  color: #88defb;
+  font: 400 0.81rem/1.75 var(--mono);
+  letter-spacing: 0.099em;
+  text-transform: uppercase;
+}
+.projectExample h3 {
+  margin: 10px 0 9px;
+  font-size: clamp(1.22rem, 1.8vw, 1.8rem);
+}
+.projectExample p {
+  font-size: 1rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+dialog.curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  overflow: hidden;
+  outline: none;
+}
+dialog.curtain[open] {
+  animation: curtainIn 0.17s ease-out both;
+}
+dialog.curtain.leaving[open] {
+  animation: curtainOut 0.21s ease-in both;
+}
+dialog.curtain::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+html:has(.curtain[open]) {
+  overflow: hidden;
+}
+.curtain video,
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.curtain video {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.curtain video.projected {
+  opacity: 1;
+}
+.cover {
+  background: linear-gradient(
+    180deg,
+    #01071726,
+    transparent 25%,
+    transparent 70%,
+    #020814b8
+  );
+}
+.travelBar {
+  position: absolute;
+  bottom: max(5vh, 26px);
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.travelBar span {
+  font: 400 0.85rem var(--mono);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-shadow: 0 2px 5px #061125;
+}
+.travelBar button {
+  border-radius: 28px;
+  border: 1px solid #a9cfff91;
+  padding: 0 23px;
+  min-height: 44px;
+  color: white;
+  background: #040e239e;
+  backdrop-filter: blur(10px);
+}
+.travelBar button:hover {
+  background: #134ec6;
+}
+.travelBar button:focus:not(:focus-visible) {
+  outline: none;
+}
+.quickLogo {
+  position: absolute;
+  inset: 0;
+  width: clamp(82px, 8vw, 152px);
+  margin: auto;
+  animation: focusMark 0.48s ease-out;
+}
+@keyframes focusMark {
+  from {
+    transform: scale(0.84);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+@keyframes curtainIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes curtainOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 1150px) and (min-width: 901px) {
+  .blueprint {
+    width: 48%;
+  }
+  .page .catalog .pageTitle {
+    font-size: 4vw;
+  }
+}
+@media (max-width: 900px) {
+  .page .approach {
+    background:
+      radial-gradient(ellipse 59% 32% at 50% 76%, #0a2253, transparent 99%),
+      #010713;
+  }
+  .blueprint {
+    width: 100%;
+    max-width: 612px;
+    margin: 50px auto 0;
+  }
+  .page .pageTitle,
+  .page .catalog .pageTitle {
+    font-size: clamp(2.2rem, 8.7vw, 3.4rem);
+  }
+  .page:not(.page-home) .block {
+    padding-block: 46px;
+  }
+  .page .process .steps {
+    margin-top: 26px;
+  }
+  .steps button {
+    min-height: 60px;
+  }
+  .page .cosmos {
+    padding-block: 48px;
+  }
+  .opened nav {
+    overflow-y: auto;
+  }
+}
+@media (max-width: 760px) {
+  .sceneName {
+    display: none;
+  }
+  .filmFoot {
+    justify-content: center;
+  }
+  .ribbonStage {
+    width: 107%;
+    margin: 0 -3.5% 32px;
+  }
+  .ribbonStage button {
+    width: 44px;
+  }
+  .ribbonStage button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .page .contactCols {
+    gap: 36px;
+  }
+  .projectExample {
+    min-height: 0;
+  }
+  .page:not(.page-home) :is(main,.chapterContent) > section:not(.contact) {
+    display: block;
+  }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .journeyInner {
+    padding-bottom: 102px;
+  }
+  .pitch h1 {
+    margin: 12px 0;
+  }
+  .message p {
+    line-height: 1.42;
+  }
+  .pitch .actions {
+    margin-top: 16px;
+  }
+  .filmFoot {
+    bottom: 18px;
+  }
+  .stage:after {
+    background: linear-gradient(
+      #010409ca,
+      transparent 12%,
+      #010409e5 48%,
+      #010409 65%
+    );
+  }
+}
+@media (max-height: 550px) and (min-width: 600px) {
+  .page-home .stage {
+    min-height: 380px;
+  }
+  .pitch h1 {
+    font-size: min(5.1vw, 8.5vh);
+    margin: 10px 0;
+  }
+  .message p {
+    font-size: 1rem;
+    line-height: 1.33;
+  }
+  .pitch .actions {
+    margin-top: 12px;
+  }
+  .pitch .play {
+    min-height: 44px;
+  }
+  .journeyInner {
+    align-items: center;
+    padding: 62px 0 0;
+  }
+  .pitch {
+    padding-top: 0;
+  }
+  .filmFoot {
+    bottom: 14px;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .frameStrip {
+    pointer-events: auto;
+    gap: 8px;
+  }
+  .frame {
+    width: 59px;
+    height: 38px;
+  }
+  .sceneName,
+  .strap {
+    display: none;
+  }
+  .backplate {
+    height: 100%;
+  }
+  .stage:after,
+  .stage:not([data-active="0"]):after {
+    background: linear-gradient(90deg, #010409eb 0%, #010409a8 46%, #01040920);
+  }
+  .pitch p {
+    max-width: 54vw;
+  }
+  .pitch .actions .button {
+    min-height: 44px;
+  }
+  .page-home .filmFoot {
+    width: auto;
+    left: auto;
+  }
+  .page-home .pitch .actions {
+    gap: 14px;
+  }
+}
+@media (max-height: 540px) and (max-width: 599px) {
+  .page-home .stage {
+    min-height: 525px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowCore:before {
+    animation: none;
+  }
+}
